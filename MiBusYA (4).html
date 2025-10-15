@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiBusYA - Navegación</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==== ESTILO GENERAL ==== */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url('https://images.unsplash.com/photo-1572675339312-3e8b094a544d?ixlib=rb-4.1.0&auto=format&fit=crop&q=60') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+      color: white;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+    }
+
+    header img.bus {
+      width: 150px;
+      max-width: 30%;
+      height: auto;
+      vertical-align: middle;
+    }
+
+    header img.eslogan {
+      width: 80%;
+      max-width: 600px;
+      height: auto;
+      margin-top: 10px;
+    }
+
+    /* ==== NAV ==== */
+    nav {
+      background-color: #0077cc;
+      position: relative;
+    }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    nav ul li {
+      position: relative;
+      margin: 0 10px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      padding: 10px 15px;
+      display: block;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    nav ul li a:hover {
+      background-color: #005fa3;
+      border-radius: 5px;
+    }
+
+    .submenu {
+      display: none;
+      position: absolute;
+      top: 40px;
+      left: 0;
+      background-color: white;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      border-radius: 5px;
+      overflow: hidden;
+      min-width: 180px;
+      z-index: 1000;
+    }
+
+    .submenu li a {
+      color: #333;
+    }
+
+    nav ul li:hover .submenu {
+      display: block;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 30px;
+      color: white;
+      cursor: pointer;
+      position: absolute;
+      top: 10px;
+      right: 20px;
+    }
+
+    /* ==== RESPONSIVE ==== */
+    @media screen and (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        display: none; /* oculto por defecto */
+        width: 100%;
+      }
+
+      nav ul.show {
+        display: flex;
+      }
+
+      nav ul li {
+        margin: 5px 0;
+      }
+
+      .submenu {
+        position: static;
+        box-shadow: none;
+      }
+
+      nav ul li:hover .submenu {
+        display: block;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      header img.bus {
+        max-width: 50%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+  <header>
+  <!-- Imagen del Bus -->
+  <h1>
+    <img src="https://i.ibb.co/dJXgMfKH/3111018a-2752-4455-9c9b-f5b7d2ddc151.png" 
+         alt="Bus" 
+         style="width:150px; max-width:80%; height:auto; vertical-align:middle;">
+  </h1>
+
+  <!-- Imagen del Eslogan -->
+  <img src="https://i.ibb.co/VcRZxgyV/Screenshot-2025-10-15-142029.png" 
+       alt="Eslogan" 
+       style="width:450px; max-width:90%; height:auto; margin-top:10px;">
+</header>
+
+
+  <nav>
+    <button class="menu-toggle">☰</button>
+    <ul>
+      <li><a href="#">Inicio</a></li>
+      <li><a href="#">Rutas y Horarios</a>
+        <ul class="submenu">
+          <li><a href="#">Buscar por número</a></li>
+          <li><a href="#">Buscar por destino</a></li>
+          <li><a href="#">Ver todas las rutas</a></li>
+          <li><a href="#">Mapa en tiempo real</a></li>
+          <li><a href="#">Estimación de llegada</a></li>
+        </ul>
+      </li>
+      <li><a href="#">Planificador de Viaje</a>
+        <ul class="submenu">
+          <li><a href="#">Ingresar origen y destino</a></li>
+          <li><a href="#">Mejor ruta</a></li>
+          <li><a href="#">Alternativas con transbordo</a></li>
+          <li><a href="#">Tiempo total estimado</a></li>
+        </ul>
+      </li>
+      <li><a href="#">Comunidad</a>
+        <ul class="submenu">
+          <li><a href="#">Reportar incidentes</a></li>
+          <li><a href="#">Compartir información</a></li>
+          <li><a href="#">Comentarios del servicio</a></li>
+        </ul>
+      </li>
+      <li><a href="#">Soporte</a>
+        <ul class="submenu">
+          <li><a href="#">Preguntas frecuentes</a></li>
+          <li><a href="#">Centro de ayuda</a></li>
+          <li><a href="#">Chat o correo de soporte</a></li>
+        </ul>
+      </li>
+      <li><a href="#">Mi Cuenta</a>
+        <ul class="submenu">
+          <li><a href="#">Iniciar sesión</a></li>
+          <li><a href="#">Ver historial de rutas</a></li>
+          <li><a href="#">Configuración</a></li>
+          <li><a href="#">Cerrar sesión</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const menu = document.querySelector('nav ul');
+
+    toggle.addEventListener('click', () => {
+      menu.classList.toggle('show');
+    });
+  </script>
+
+</body>
+</html>
+
